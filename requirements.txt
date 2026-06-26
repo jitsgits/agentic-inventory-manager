@@ -1,0 +1,14 @@
+langgraph
+langchain-openai
+fastapi
+uvicorn
+httpx
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+reflex
+pytest
+pytest-cov
+langchain-ollama
+
+

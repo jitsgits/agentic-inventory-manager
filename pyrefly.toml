@@ -1,0 +1,4 @@
+# Pyrefly Configuration
+python_interpreter = ".venv/Scripts/python.exe"
+search-path = ["."]
+disable-search-path-heuristics = true

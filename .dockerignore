@@ -1,0 +1,9 @@
+.venv
+.git
+__pycache__
+*.pyc
+.web
+data
+scratch
+ollama_data
+

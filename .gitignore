@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#secret
+.github_models_pat
+.gemini_key
+.cerebras_key
+
+# database
+**/*.db
+**/*.db-journal
+.states/

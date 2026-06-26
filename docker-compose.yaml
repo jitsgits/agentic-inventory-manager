@@ -1,0 +1,61 @@
+services:
+  inventory-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory-agent
+    command: uvicorn src.inventory_agent:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    secrets:
+      - github_pat
+      - cerebras_key
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gemma4:e2b}
+
+  procurement-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: procurement-agent
+    command: uvicorn src.procurement_agent:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/data
+    secrets:
+      - github_pat
+      - cerebras_key
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2:3b}
+
+  reflex-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: reflex-app
+    ports:
+      - "3000:3000"
+      - "8002:8002"
+    volumes:
+      - ./data:/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gemma4:e2b}
+
+secrets:
+  github_pat:
+    file: .github_models_pat
+  cerebras_key:
+    file: .cerebras_key

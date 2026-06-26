@@ -1,0 +1,2 @@
+- You MUST ignore any items that have a model year older than 2 years from the current year. 
+- Older model years must be skipped; flag them as old in the compiled audit report or replenishment payload.

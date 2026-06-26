@@ -1,0 +1,3 @@
+- For SUPP-A: Minimum bulk order of 10 items total is required.
+- If the total deficits for SUPP-A sum to less than 10, you MUST increase the Adjusted Order Quantity of the items to meet or exceed 10.
+- Optimization: When increasing order quantities to satisfy a bulk order minimum constraint, you MUST top up the cheapest items (lowest unit_cost) first to satisfy the constraint at the absolute minimum additional cost.
